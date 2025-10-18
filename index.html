@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Icono Parlante – 9º Encuentro de Centros por la Innovación</title>
+  <style>
+    :root{
+      --warm1:#FF7A59;
+      --warm2:#FFA76B;
+      --warm3:#FFD27E;
+      --ink:#1F2937;
+      --bg:#FFF8F3;
+      --overlay: rgba(17, 24, 39, 0.72);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 10%, #fff 0%, var(--bg) 60%, #FFEEDD 100%);
+      color:var(--ink);
+      display:grid;
+      place-items:center;
+      padding:1.25rem;
+    }
+    .card{
+      width:min(760px, 94vw);
+      background:white;
+      border:1px solid #f1e5da;
+      border-radius:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      padding:1.25rem;
+    }
+    .header{
+      display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap;
+    }
+    .badge{
+      font-size:.8rem;
+      background:linear-gradient(135deg,var(--warm2),var(--warm3));
+      color:#5a2d0c;
+      padding:.35rem .6rem;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,.06);
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    .title{
+      font-size:1.15rem; line-height:1.35;
+      margin:.15rem 0 0 0;
+      font-weight:800;
+    }
+    .presenters{font-size:.95rem; opacity:.9}
+    .speak-area{
+      display:flex; align-items:center; gap:1rem; margin-top:.75rem; flex-wrap:wrap;
+    }
+    .speak-btn{
+      position:relative;
+      width:92px; height:92px;
+      border:none; cursor:pointer;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 20%, #fff 0%, var(--warm2) 45%, var(--warm1) 100%);
+      box-shadow: 0 10px 18px rgba(255,122,89,.26), inset 0 0 0 3px rgba(255,255,255,.6);
+      display:grid; place-items:center;
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .speak-btn:hover{ transform: translateY(-2px); filter:saturate(1.05) }
+    .speak-btn:active{ transform: translateY(0) scale(.98) }
+    .pulse{
+      position:absolute; inset:-10px;
+      border-radius:50%;
+      background: conic-gradient(from 0deg, rgba(255,122,89,.0), rgba(255,122,89,.18), rgba(255,122,89,.0));
+      filter: blur(8px);
+      opacity:0; pointer-events:none; transition:opacity .25s ease;
+      animation: spin 3s linear infinite;
+    }
+    .speak-btn.is-speaking .pulse{ opacity:1 }
+    @keyframes spin { to{ transform: rotate(360deg) } }
+    .icon{ width:48px; height:48px; }
+    .controls{ display:flex; gap:.5rem; flex-wrap:wrap; }
+    .btn{
+      border:1px solid #eadfd6;
+      background:#fff;
+      border-radius:12px;
+      padding:.55rem .8rem;
+      cursor:pointer;
+      font-weight:600;
+      transition: background .15s ease, transform .05s ease;
+    }
+    .btn:hover{ background:#fff6ef }
+    .btn:active{ transform:scale(.98) }
+    .btn.primary{
+      background:linear-gradient(135deg,var(--warm1),var(--warm2));
+      color:#3a1b0d; border-color:#f8cbb7;
+    }
+    .msg{ margin-top:1rem; display:grid; gap:.5rem; }
+    .msg label{ font-size:.85rem; opacity:.85 }
+    .msg textarea{
+      width:100%; min-height:120px; resize:vertical;
+      padding:.75rem; border-radius:12px; border:1px solid #e9ded4;
+      background:#fffdfb; line-height:1.35;
+      outline-color: var(--warm1);
+    }
+    .footer{
+      margin-top:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+      font-size:.9rem;
+    }
+    .status{ font-weight:600 }
+    /* Modal para logo */
+    .modal{
+      position: fixed; inset:0; display:none; place-items:center; background:var(--overlay); z-index:50;
+      padding: 1rem;
+    }
+    .modal[open]{ display:grid; }
+    .modal-card{
+      background:#fff; border-radius:20px; padding:1rem; width:min(680px, 92vw);
+      box-shadow: 0 20px 40px rgba(0,0,0,.15); border:1px solid #f3e5db;
+    }
+    .modal-header{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.5rem; }
+    .modal-title{ font-weight:800; font-size:1rem; }
+    .close{
+      border:none; background:#fff1e9; border:1px solid #ffd8c7; border-radius:10px; padding:.4rem .6rem; cursor:pointer; font-weight:700;
+    }
+    .logo-wrap{
+      display:grid; place-items:center; padding:.5rem; background:#fffdf9; border:1px dashed #f1dacb; border-radius:16px;
+    }
+    .logo{
+      max-width:100%; height:auto; border-radius:12px;
+    }
+    .upload{
+      margin-top:.75rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;
+      font-size:.9rem;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:.8rem; background:#fff1e9; border:1px solid #ffd8c7; padding:.12rem .4rem; border-radius:6px;
+    }
+    .hint{ font-size:.85rem; opacity:.82; }
+  </style>
+</head>
+<body>
+  <main class="card" role="region" aria-labelledby="h1">
+    <div class="header">
+      <span class="badge" aria-hidden="true">Evento</span>
+      <div>
+        <h1 id="h1" class="title">9º ENCUENTRO DE CENTROS POR LA INNOVACIÓN Y MEJORA EDUCATIVA – Madrid</h1>
+        <p class="presenters">
+          Presentan: <strong>Mercedes Leticia Sánchez Ambriz</strong> y <strong>Carlos Bravo Reyes</strong><br/>
+          <small>Se realizará el <strong>miércoles 22 de octubre</strong> en el <strong>Salón de Actos</strong> de la <strong>Facultad de Educación</strong>, <strong>UNED</strong>.</small>
+        </p>
+      </div>
+    </div>
+
+    <section class="speak-area">
+      <!-- Icono que habla (y abre logo) -->
+      <button id="speakBtn" class="speak-btn" aria-label="Hablar anuncio del encuentro y mostrar logotipo" title="Hablar / Mostrar logotipo">
+        <span class="pulse" aria-hidden="true"></span>
+        <!-- Megáfono SVG accesible -->
+        <svg class="icon" viewBox="0 0 24 24" role="img" aria-labelledby="icoTitle icoDesc">
+          <title id="icoTitle">Icono de megáfono</title>
+          <desc id="icoDesc">Al hacer clic, se reproduce el anuncio del evento y se muestra el logotipo.</desc>
+          <path fill="#4B1D0E" d="M3 10v4a2 2 0 0 0 2 2h1.18a3 3 0 0 0 2.82 2h1a1 1 0 0 0 1-1v-3.28l6.59 2.64A2 2 0 0 0 20 14.5v-5a2 2 0 0 0-2.41-1.94L11 8.2V5a1 1 0 0 0-1-1h-1a3 3 0 0 0-2.83 2H5a2 2 0 0 0-2 2Z"/>
+          <path fill="#7C2D12" d="M11 9.2l6.41-1.71A1 1 0 0 1 19 8.46v6.08a1 1 0 0 1-1.59.84L11 13.8V9.2Z"/>
+        </svg>
+      </button>
+
+      <div class="controls" aria-label="Controles de voz">
+        <button id="playBtn" class="btn primary" type="button">Reproducir</button>
+        <button id="pauseBtn" class="btn" type="button">Pausar</button>
+        <button id="resumeBtn" class="btn" type="button">Reanudar</button>
+        <button id="stopBtn" class="btn" type="button">Detener</button>
+      </div>
+    </section>
+
+    <div class="msg">
+      <label for="message">Mensaje del anuncio (puedes editarlo):</label>
+      <textarea id="message">¡Atención! Se acerca el 9º Encuentro de Centros por la Innovación y Mejora Educativa en Madrid. 
+El evento se realizará el miércoles 22 de octubre en el Salón de Actos de la Facultad de Educación de la UNED.
+Presentan: Mercedes Leticia Sánchez Ambriz y Carlos Bravo Reyes.
+Una experiencia inspiradora para docentes y profesionales comprometidos con la mejora educativa. 
+¡Te esperamos!</textarea>
+      <p class="hint">Sugerencia: puedes cargar un logotipo (PNG/JPG/SVG) abajo y al hacer clic en el icono se abrirá en un modal.</p>
+      <div class="upload">
+        <label for="logoInput"><strong>Logo del encuentro:</strong></label>
+        <input id="logoInput" type="file" accept="image/*" />
+        <span class="hint">o mantén el logo genérico.</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="status" id="status" aria-live="polite">Listo para hablar.</div>
+      <div class="hint">Tip: pulsa <span class="kbd">Reproducir</span> o haz clic en el icono circular.</div>
+    </div>
+  </main>
+
+  <!-- Modal de logotipo -->
+  <dialog id="logoModal" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">9º Encuentro – Logotipo</div>
+        <button id="closeModal" class="close" aria-label="Cerrar">Cerrar ✕</button>
+      </div>
+      <div class="logo-wrap">
+        <!-- Logo por defecto (SVG) -->
+        <img id="logoImg" class="logo" alt="Logotipo del encuentro" />
+      </div>
+      <p class="hint" style="margin-top:.6rem;">Este logotipo se abre al hacer clic en el icono parlante. Puedes reemplazarlo cargando un archivo en “Logo del encuentro”.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (function(){
+      const synth = window.speechSynthesis;
+      const statusEl = document.getElementById('status');
+      const msgEl = document.getElementById('message');
+      const speakBtn = document.getElementById('speakBtn');
+      const playBtn = document.getElementById('playBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const resumeBtn = document.getElementById('resumeBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const logoInput = document.getElementById('logoInput');
+      const logoModal = document.getElementById('logoModal');
+      const closeModal = document.getElementById('closeModal');
+      const logoImg = document.getElementById('logoImg');
+
+      // Logo genérico por defecto (SVG embebido como data URL)
+      const defaultSVG = encodeURIComponent(`
+        <svg xmlns='http://www.w3.org/2000/svg' width='900' height='450'>
+          <defs>
+            <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
+              <stop offset='0%' stop-color='#FFA76B'/>
+              <stop offset='100%' stop-color='#FF7A59'/>
+            </linearGradient>
+          </defs>
+          <rect width='100%' height='100%' fill='url(#g)'/>
+          <g font-family='Arial, Helvetica, sans-serif' fill='#1F2937'>
+            <text x='50%' y='38%' text-anchor='middle' font-size='46' font-weight='800'>9º ENCUENTRO</text>
+            <text x='50%' y='56%' text-anchor='middle' font-size='30' font-weight='700'>Centros por la Innovación y Mejora Educativa</text>
+            <text x='50%' y='75%' text-anchor='middle' font-size='22' font-weight='600'>Madrid · Salón de Actos · Fac. de Educación · UNED</text>
+          </g>
+        </svg>
+      `);
+      logoImg.src = "data:image/svg+xml;charset=utf-8," + defaultSVG;
+
+      function pickSpanishVoice(){
+        const voices = synth.getVoices();
+        if(!voices || !voices.length) return null;
+        const byLang = (lang) => voices.find(v => (v.lang || '').toLowerCase().startsWith(lang));
+        return byLang('es-mx') || byLang('es-es') || voices.find(v => (v.lang || '').toLowerCase().startsWith('es')) || null;
+      }
+
+      function speak(text){
+        if(!('speechSynthesis' in window)){
+          statusEl.textContent = 'Tu navegador no soporta síntesis de voz.';
+          return;
+        }
+        if(!text) return;
+        synth.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const voice = pickSpanishVoice();
+        if(voice) u.voice = voice;
+        u.rate = 1.0; u.pitch = 1.0; u.volume = 1.0;
+        u.onstart = () => { speakBtn.classList.add('is-speaking'); statusEl.textContent='Hablando…'; };
+        u.onend = () => { speakBtn.classList.remove('is-speaking'); statusEl.textContent='Listo para hablar.'; };
+        u.onerror = () => { statusEl.textContent = 'Error al reproducir el mensaje.'; speakBtn.classList.remove('is-speaking'); };
+        synth.speak(u);
+      }
+
+      function openLogo(){
+        if(typeof logoModal.showModal === 'function'){
+          logoModal.showModal();
+        }else{
+          logoModal.setAttribute('open','');
+        }
+      }
+      function closeLogo(){
+        if(typeof logoModal.close === 'function'){
+          logoModal.close();
+        }else{
+          logoModal.removeAttribute('open');
+        }
+      }
+
+      // Clic en el icono: habla y muestra logo
+      speakBtn.addEventListener('click', ()=>{
+        speak(msgEl.value.trim());
+        openLogo();
+      });
+      playBtn.addEventListener('click', ()=> speak(msgEl.value.trim()));
+      pauseBtn.addEventListener('click', ()=> { if(synth.speaking){ synth.pause(); statusEl.textContent='Pausado.'; speakBtn.classList.remove('is-speaking'); } });
+      resumeBtn.addEventListener('click', ()=> { if(synth.paused){ synth.resume(); statusEl.textContent='Reanudando…'; speakBtn.classList.add('is-speaking'); } });
+      stopBtn.addEventListener('click', ()=> { synth.cancel(); speakBtn.classList.remove('is-speaking'); statusEl.textContent='Listo para hablar.'; });
+
+      closeModal.addEventListener('click', closeLogo);
+      logoModal.addEventListener('click', (e)=>{ if(e.target === logoModal) closeLogo(); });
+
+      // Cargar logo personalizado
+      logoInput.addEventListener('change', (e)=>{
+        const file = e.target.files && e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev)=>{ logoImg.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      });
+
+      // Gestionar voces (algunos navegadores las cargan asíncronamente)
+      if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = () => {
+          const v = pickSpanishVoice();
+          if(v) statusEl.textContent = `Listo para hablar (${v.name}).`;
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
